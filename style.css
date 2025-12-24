@@ -1,0 +1,31 @@
+* {
+  font-family: JetBrainsMono, monospace;
+  font-size: 13px;
+  color: #cdd6f4;
+  border: none;
+}
+
+window#waybar {
+  background: rgba(30, 30, 46, 0.8);
+  border-bottom: 2px solid rgb(20, 20, 36);
+  margin: 2px;
+}
+
+#workspaces button {
+  padding: 0 6px;
+  color: #a6adc8;
+}
+
+#workspaces button.active {
+  color: #89b4fa;
+  border-bottom: 2px solid #89b4fa;
+}
+
+#clock {
+  color: #f9e2af;
+}
+
+#cpu, #memory, #pulseaudio, #network, #battery {
+  padding: 4px 10px;
+}
+
