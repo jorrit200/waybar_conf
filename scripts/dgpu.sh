@@ -4,7 +4,8 @@
 #     before it sleeps) or busy with its usage %. Never wakes it or keeps it awake (nvidia.sh).
 #   Always-on GPU (a desktop): usage % every second from one long-running nvidia-smi, with
 #     class "on" and no state colours.
-# Tooltip while in use: usage, temperature, VRAM and the programs using it (rescanned every 5 s).
+# Tooltip while in use: usage, temperature and VRAM; on the laptop also the programs using the
+# dGPU, since any of them keeps it awake (on a desktop nearly everything uses the GPU).
 . "$(dirname "$(realpath "$0")")/nvidia.sh"
 icon="󰢮"
 FIELDS=utilization.gpu,temperature.gpu,memory.used,memory.total
@@ -21,11 +22,9 @@ busy_line() {
 users() { nvidia_users | grep -vx nvidia-smi | paste -sd, - | sed 's/,/, /g'; }
 
 if [ "$(cat "$NV_DEV/power/control" 2>/dev/null)" != auto ]; then
-    n=0 who=""
     nvidia-smi -i "${NV_DEV##*/}" --query-gpu=$FIELDS --format=csv,noheader,nounits -lms 1000 |
     while IFS=', ' read -r use temp used total; do
-        (( n++ % 5 == 0 )) && who=$(users)
-        busy_line on GPU "$use" "$temp" "$used" "$total" "$who"
+        busy_line on GPU "$use" "$temp" "$used" "$total" ""
     done
     exit
 fi
