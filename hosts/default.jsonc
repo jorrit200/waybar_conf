@@ -1,0 +1,7 @@
+// Any device without its own hosts/<uname -n>.jsonc: only the shared modules.
+{
+    "include": ["~/.config/waybar/modules.jsonc"],
+    "modules-left": ["hyprland/workspaces", "hyprland/submap"],
+    "modules-center": ["clock", "custom/sundial"],
+    "modules-right": ["pulseaudio", "network", "cpu", "memory", "temperature", "tray"]
+}

@@ -1,0 +1,56 @@
+// victus (HP Victus 16 laptop). Laptop-only modules are defined here, the rest in modules.jsonc.
+{
+    "include": ["~/.config/waybar/modules.jsonc"],
+    "modules-left": ["hyprland/workspaces", "hyprland/submap"],
+    "modules-center": ["clock", "custom/sundial"],
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "custom/power-profile",
+        "custom/dgpu",
+        "cpu",
+        "memory",
+        "temperature",
+        "backlight",
+        "battery",
+        "tray"
+    ],
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-full": "{capacity}% {icon}",
+        "format-charging": "{capacity}% 󰃨",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["", "", "", "", ""],
+        // Live draw from BAT0 power_now. On battery that is the whole laptop's draw; on AC it is
+        // only the charge rate (the adapter's draw isn't exposed).
+        "interval": 5,
+        "tooltip-format-discharging": "{timeTo}\nDrawing {power:.1f} W",
+        "tooltip-format-charging": "{timeTo}\nCharging at {power:.1f} W",
+        "tooltip-format": "{timeTo}"
+    },
+    "backlight": {
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""],
+        "min-brightness": 1
+    },
+    "custom/dgpu": {
+      // NVIDIA dGPU asleep/awake, read from sysfs without waking it; see ~/.config/hypr/scripts/dgpu-status.sh
+      "exec": "~/.config/hypr/scripts/dgpu-status.sh",
+      "return-type": "json",
+      "interval": 3,
+      "tooltip": true
+    },
+    "custom/power-profile": {
+      // Only power-saver and performance (no balanced); see ~/.config/hypr/scripts/power-profile-bar.sh
+      "exec": "~/.config/hypr/scripts/power-profile-bar.sh",
+      "return-type": "json",
+      "restart-interval": 5,
+      "on-click": "~/.config/hypr/scripts/power-profile-bar.sh toggle",
+      "tooltip": true
+    }
+}
