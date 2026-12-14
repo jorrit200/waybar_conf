@@ -7,7 +7,7 @@
         "pulseaudio",
         "network",
         "custom/dgpu",
-        "cpu",
+        "custom/cpu",
         "custom/memory",
         "custom/temperature",
         "tray"

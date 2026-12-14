@@ -13,9 +13,14 @@
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         "format-alt": "{:%Y-%m-%d}"
     },
-    "cpu": {
-        "format": " {usage}%",
-        "tooltip": false
+    "custom/cpu": {
+        // scripts/cpu.py: usage in the bar, the top 3 processes in the tooltip (both over 3 s,
+        // as % of the whole CPU). Click opens btop with its CPU graph and process list.
+        "exec": "~/.config/waybar/scripts/cpu.py",
+        "return-type": "json",
+        "format": " {text}",
+        "restart-interval": 5,
+        "on-click": "kitty -e btop -p 1"
     },
     // ~/projects/mem_waybar_module (jorrit200/mem_waybar_module): its ./install.sh links the binary.
     "custom/dgpu": {
