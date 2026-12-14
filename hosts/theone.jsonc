@@ -13,9 +13,6 @@
     ],
     // Thermal zone 0 is acpitz (always ~28 °C); zone 1 is the CPU package.
     "temperature": {
-        "thermal-zone": 1,
-        "critical-threshold": 90,
-        "format": "{icon} {temperatureC}°C",
-        "format-icons": ["󱃃", "󰔏", "󱃂"]
+        "thermal-zone": 1
     }
 }
