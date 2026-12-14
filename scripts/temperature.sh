@@ -4,8 +4,8 @@
 #   CPU      coretemp "Package id 0" (else the x86_pkg_temp thermal zone)
 #   ambient  the Super I/O chip's SYSTIN (nct67xx boards); else the ACPI thermal zone, labelled
 #            as a board reading (laptops usually have no ambient sensor)
-#   GPU      NVIDIA through nvidia-smi, except for a GPU with runtime PM (laptop dGPU): there
-#            only asleep/awake, because querying it would wake it or keep it awake
+#   GPU      NVIDIA through nvidia-smi. A GPU with runtime PM (laptop dGPU) is queried only while
+#            another process has it open, so the query never wakes it or keeps it awake
 # "alt" is low, normal or high (icon); class "critical" from CRITICAL °C.
 LOW=35 HIGH=60 CRITICAL=80
 
@@ -35,10 +35,20 @@ gpu=""
 for d in /sys/bus/pci/devices/*; do
     [ "$(cat "$d/vendor")" = 0x10de ] && [[ "$(cat "$d/class")" == 0x03* ]] || continue
     if [ "$(cat "$d/power/control" 2>/dev/null)" = auto ]; then
-        # Runtime PM (a laptop dGPU): any nvidia-smi call resets the driver's idle timer, so
-        # polling it every few seconds keeps the GPU awake (measured on victus: it fell asleep
-        # 21 s after use without polling, never with it). Show only whether it is awake.
-        [ "$(cat "$d/power/runtime_status")" = suspended ] && gpu="asleep" || gpu="awake"
+        # Runtime PM (a laptop dGPU): every nvidia-smi call resets the driver's idle timer, so
+        # polling an otherwise unused GPU keeps it awake (measured on victus: asleep 21 s after
+        # use without polling, never with it). So query only while some other process has the
+        # GPU open; it is awake for that process anyway, and once it closes the GPU can sleep.
+        minor=$(awk '/Device Minor/ {print $3}' /proc/driver/nvidia/gpus/"${d##*/}"/information 2>/dev/null)
+        if [ "$(cat "$d/power/runtime_status")" = suspended ]; then
+            gpu="asleep"
+        elif [ -n "$minor" ] && [ -n "$(find /proc/[0-9]*/fd -lname "/dev/nvidia$minor" -print -quit 2>/dev/null)" ]; then
+            t=$(nvidia-smi -i "${d##*/}" --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null)
+            gpu=${t:+$(printf '%.0f' "$t")°C}
+            gpu=${gpu:-awake}
+        else
+            gpu="awake, idle"
+        fi
     else
         t=$(nvidia-smi -i "${d##*/}" --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null)
         [ -n "$t" ] && gpu="$(printf '%.0f' "$t")°C"
