@@ -26,15 +26,6 @@
         "format": "{temperatureC}°C {icon}",
         "format-icons": ["󰉬", "", "󰉪"]
     },
-    "custom/sundial": {
-      // sundial (~/projects/sundial): running tasks and timers as bars, the next task, alarms.
-      // Hidden when there is nothing to show. Rendering options: `sundial waybar --help`.
-      "exec": "~/.local/bin/sundial waybar",
-      "return-type": "json",
-      "exec-on-event": false,
-      "restart-interval": 5,
-      "tooltip": true
-    },
     "network": {
         "format-ethernet": "{ipaddr}/{cidr} 󰊗",
         "tooltip-format": "{ifname} via {gwaddr} 󰊗",

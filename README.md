@@ -11,6 +11,13 @@ One Waybar config for all devices, cloned at `~/.config/waybar`.
 - `style.css`: shared. Style a device-only module here too; unused rules do nothing.
 - `config.jsonc`: a symlink to this device's host file. Not tracked; `./install.sh` creates it.
 
+## sundial
+
+The `custom/sundial` module comes from sundial (`~/projects/sundial`): its
+`waybar/install.sh` adds `~/.local/share/sundial/waybar/module.jsonc` to a host's `include`.
+On a device without sundial that file is missing, and Waybar skips it. Its colours are in
+`style.css` here.
+
 ## New device
 
 Clone the repo to `~/.config/waybar` and run `./install.sh`. For a layout of its own, copy

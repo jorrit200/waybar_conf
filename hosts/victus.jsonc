@@ -1,6 +1,6 @@
 // victus (HP Victus 16 laptop). Laptop-only modules are defined here, the rest in modules.jsonc.
 {
-    "include": ["~/.config/waybar/modules.jsonc"],
+    "include": ["~/.local/share/sundial/waybar/module.jsonc", "~/.config/waybar/modules.jsonc"],
     "modules-left": ["hyprland/workspaces", "hyprland/submap"],
     "modules-center": ["clock", "custom/sundial"],
     "modules-right": [

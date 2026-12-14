@@ -1,6 +1,6 @@
 // theone (desktop). Device-only modules and overrides of modules.jsonc are defined here.
 {
-    "include": ["~/.config/waybar/modules.jsonc"],
+    "include": ["~/.local/share/sundial/waybar/module.jsonc", "~/.config/waybar/modules.jsonc"],
     "modules-left": ["hyprland/workspaces", "hyprland/submap"],
     "modules-center": ["clock", "custom/sundial"],
     "modules-right": [
