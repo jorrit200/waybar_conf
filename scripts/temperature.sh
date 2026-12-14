@@ -4,8 +4,8 @@
 #   CPU      coretemp "Package id 0" (else the x86_pkg_temp thermal zone)
 #   ambient  the Super I/O chip's SYSTIN (nct67xx boards); else the ACPI thermal zone, labelled
 #            as a board reading (laptops usually have no ambient sensor)
-#   GPU      NVIDIA through nvidia-smi, only while the GPU is awake: on a laptop a sleeping
-#            dGPU (PCI runtime-PM "suspended") would be woken up by nvidia-smi
+#   GPU      NVIDIA through nvidia-smi, except for a GPU with runtime PM (laptop dGPU): there
+#            only asleep/awake, because querying it would wake it or keep it awake
 # "alt" is low, normal or high (icon); class "critical" from CRITICAL °C.
 LOW=35 HIGH=60 CRITICAL=80
 
@@ -34,8 +34,11 @@ if [ -z "$ambient" ]; then ambient=$(zone acpitz); ambient_label="Board (ACPI)";
 gpu=""
 for d in /sys/bus/pci/devices/*; do
     [ "$(cat "$d/vendor")" = 0x10de ] && [[ "$(cat "$d/class")" == 0x03* ]] || continue
-    if [ "$(cat "$d/power/runtime_status" 2>/dev/null)" = suspended ]; then
-        gpu="asleep"
+    if [ "$(cat "$d/power/control" 2>/dev/null)" = auto ]; then
+        # Runtime PM (a laptop dGPU): any nvidia-smi call resets the driver's idle timer, so
+        # polling it every few seconds keeps the GPU awake (measured on victus: it fell asleep
+        # 21 s after use without polling, never with it). Show only whether it is awake.
+        [ "$(cat "$d/power/runtime_status")" = suspended ] && gpu="asleep" || gpu="awake"
     else
         t=$(nvidia-smi -i "${d##*/}" --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null)
         [ -n "$t" ] && gpu="$(printf '%.0f' "$t")°C"
