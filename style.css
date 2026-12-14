@@ -1,31 +1,194 @@
 * {
-  font-family: JetBrainsMono, monospace;
-  font-size: 13px;
-  color: #cdd6f4;
-  border: none;
+    font-family: "JetBrainsMonoNL Nerd Font", FontAwesome, Roboto, sans-serif;
+    font-size: 12px;
 }
 
 window#waybar {
-  background: rgba(30, 30, 46, 0.8);
-  border-bottom: 2px solid rgb(20, 20, 36);
-  margin: 2px;
+    background-color: rgba(43, 48, 59, 0.3);
+    color: #eeeeee;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.1;
+}
+
+window#waybar.termite {
+    background-color: #3F3F3F;
+}
+
+window#waybar.chromium {
+    background-color: #000000;
+    border: none;
+}
+
+#pulseaudio:hover {
+    background-color: #a37800;
 }
 
 #workspaces button {
-  padding: 0 6px;
-  color: #a6adc8;
+    padding: 0 3px;
+    background-color: transparent;
+    color: #eeeeee;
 }
 
-#workspaces button.active {
-  color: #89b4fa;
-  border-bottom: 2px solid #89b4fa;
+#workspaces button:hover {
+    background: rgba(0, 0, 0, 0.3);
 }
 
-#clock {
-  color: #f9e2af;
+#workspaces button.focused, #workspaces button.active {
+    background-color: #233587;
+    box-shadow: inset 0 -3px #132547;
 }
 
-#cpu, #memory, #pulseaudio, #network, #battery {
-  padding: 4px 10px;
+#workspaces button.urgent {
+    background-color: #eb4d4b;
 }
 
+#mode {
+    background-color: #64727D;
+    box-shadow: inset 0 -3px #ffffff;
+}
+
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#scratchpad,
+#custom-power-profile,
+#custom-memory,
+#submap,
+#mpd {
+    padding: 0 5px;
+    color: #eeeeee;
+    background-color: rgba(100, 114, 125, 0.35);
+    border-radius: 4px;
+}
+
+#window,
+#workspaces {
+    margin: 0 2px;
+}
+
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+
+/* Using steps() instead of linear as a timing function to limit cpu usage */
+#battery.critical:not(.charging) {
+    background-color: #f53c3c;
+    color: #ffffff;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#custom-power-profile {
+    padding-right: 2px;
+}
+
+#custom-power-profile.performance {
+    background-color: #f53c3c;
+    color: #eeeeee;
+}
+
+
+#custom-power-profile.power-saver {
+    background-color: #2ecc71;
+    color: #000000;
+}
+
+label:focus {
+    background-color: #000000;
+}
+
+#network {
+    background-color: rgba(41, 128, 185, 0.4);
+}
+
+#network.disconnected {
+    background-color: #f53c3c;
+}
+
+#pulseaudio.muted {
+    background-color: #90b1b1;
+    color: #2a5c45;
+}
+
+#wireplumber.muted {
+    background-color: #f53c3c;
+}
+
+#custom-media {
+    background-color: #66cc99;
+    color: #2a5c45;
+    min-width: 100px;
+}
+
+#custom-media.custom-spotify {
+    background-color: #66cc99;
+}
+
+#custom-media.custom-vlc {
+    background-color: #ffa000;
+}
+
+#temperature.critical {
+    background-color: #eb4d4b;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #eb4d4b;
+}
+
+#custom-dgpu {
+    padding: 0 6px;
+}
+
+#custom-dgpu.asleep {
+    color: #666666;
+}
+
+#custom-dgpu.awake {
+    background-color: #76b900;
+    color: #000000;
+}
+
+/* Clock and sundial (timers, alarms, tasks): yellow text, no background. */
+#clock,
+#custom-sundial {
+    padding: 0 6px;
+    color: #f9e2af;
+    background-color: transparent;
+}
