@@ -3,14 +3,14 @@
 tooltip. Runs continuously and prints one JSON line every INTERVAL seconds.
 
 Usage is measured over each interval from /proc (like top and btop), not ps's average since a
-process started. Percentages are of the whole CPU (all threads), the same scale as the bar.
+process started. The bar is % of the whole CPU; the tooltip is per thread like btop, so one
+fully busy thread is 100 % and a multithreaded process can go above that.
 """
 import json, os, time
 
 INTERVAL = 3
 TOP = 3
 TICK = os.sysconf("SC_CLK_TCK")
-CPUS = os.cpu_count() or 1
 
 def total():  # (busy, all) jiffies from the aggregate line of /proc/stat
     f = [int(x) for x in open("/proc/stat").readline().split()[1:]]
@@ -37,12 +37,12 @@ while True:
     t, p, wall = total(), procs(), time.monotonic()
     busy, all_ = t[0] - prev_t[0], t[1] - prev_t[1]
     usage = round(100 * busy / all_) if all_ else 0
-    # A process's share of the whole CPU: its jiffies over the interval's jiffies on all CPUs.
-    span = (wall - prev_wall) * TICK * CPUS
+    # Per thread like btop: a process's jiffies over the interval's jiffies on one CPU.
+    span = (wall - prev_wall) * TICK
     top = sorted(
         ((name, 100 * (j - prev_p[pid][1]) / span) for pid, (name, j) in p.items() if pid in prev_p),
         key=lambda x: -x[1],
     )[:TOP]
-    tooltip = "\n".join(f"{name:<20} {pct:>5.1f} %" for name, pct in top)
+    tooltip = "\n".join(f"{name:<20} {pct:>6.1f} %" for name, pct in top)
     print(json.dumps({"text": f"{usage}%", "percentage": usage, "tooltip": tooltip}), flush=True)
     prev_t, prev_p, prev_wall = t, p, wall

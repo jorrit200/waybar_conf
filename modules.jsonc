@@ -14,8 +14,9 @@
         "format-alt": "{:%Y-%m-%d}"
     },
     "custom/cpu": {
-        // scripts/cpu.py: usage in the bar, the top 3 processes in the tooltip (both over 3 s,
-        // as % of the whole CPU). Click opens btop with its CPU graph and process list.
+        // scripts/cpu.py: usage in the bar (% of the whole CPU), the top 3 processes in the
+        // tooltip (per thread like btop: one busy thread = 100 %), both over 3 s. Click opens
+        // btop with its CPU graph and process list.
         "exec": "~/.config/waybar/scripts/cpu.py",
         "return-type": "json",
         "format": " {text}",
