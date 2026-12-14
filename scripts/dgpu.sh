@@ -3,7 +3,7 @@
 # seconds before it sleeps) or busy with its usage %. Never wakes it or keeps it awake; see
 # nvidia.sh. Tooltip when busy: usage, temperature, VRAM and the programs using it.
 . "$(dirname "$(realpath "$0")")/nvidia.sh"
-icon=$'\U000f08ae'
+icon="󰢮"
 nvidia_find || { echo '{"text":"","class":"none"}'; exit 0; }
 case $(nvidia_state) in
     asleep) printf '{"text":"%s","class":"asleep","alt":"asleep","tooltip":"dGPU asleep"}\n' "$icon" ;;
