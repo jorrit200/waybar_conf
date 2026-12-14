@@ -9,7 +9,7 @@
         "custom/power-profile",
         "custom/dgpu",
         "cpu",
-        "memory",
+        "custom/memory",
         "temperature",
         "backlight",
         "battery",

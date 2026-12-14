@@ -17,12 +17,5 @@
         "critical-threshold": 90,
         "format": "{temperatureC}°C {icon}",
         "format-icons": ["󰉬", "", "󰉪"]
-    },
-    // mem_waybar_module is in /usr/local/bin on theone only.
-    "custom/memory": {
-        "exec": "mem_waybar_module",
-        "format": " {text}",
-        "return-type": "json",
-        "on-click": "kitty -e btop -p 4"
     }
 }

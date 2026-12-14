@@ -3,5 +3,5 @@
     "include": ["~/.local/share/sundial/waybar/module.jsonc", "~/.config/waybar/modules.jsonc"],
     "modules-left": ["hyprland/workspaces", "hyprland/submap"],
     "modules-center": ["clock", "custom/sundial"],
-    "modules-right": ["pulseaudio", "network", "cpu", "memory", "temperature", "tray"]
+    "modules-right": ["pulseaudio", "network", "cpu", "custom/memory", "temperature", "tray"]
 }

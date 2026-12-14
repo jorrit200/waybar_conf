@@ -17,9 +17,12 @@
         "format": "{usage}% ",
         "tooltip": false
     },
-    "memory": {
-        "format": "{}% ",
-        "tooltip": false
+    // ~/projects/mem_waybar_module (jorrit200/mem_waybar_module): its ./install.sh links the binary.
+    "custom/memory": {
+        "exec": "~/.local/bin/mem_waybar_module",
+        "format": " {text}",
+        "return-type": "json",
+        "on-click": "kitty -e btop -p 4"
     },
     "temperature": {
         "critical-threshold": 80,
