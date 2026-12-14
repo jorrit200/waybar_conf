@@ -6,6 +6,7 @@
     "modules-right": [
         "pulseaudio",
         "network",
+        "custom/dgpu",
         "cpu",
         "custom/memory",
         "custom/temperature",

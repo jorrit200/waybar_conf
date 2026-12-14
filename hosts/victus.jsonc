@@ -38,13 +38,6 @@
         "format-icons": ["", "", "", "", "", "", "", "", ""],
         "min-brightness": 1
     },
-    "custom/dgpu": {
-      // scripts/dgpu.sh: asleep, idle, or busy with usage %; never wakes the dGPU (scripts/nvidia.sh)
-      "exec": "~/.config/waybar/scripts/dgpu.sh",
-      "return-type": "json",
-      "interval": 3,
-      "tooltip": true
-    },
     "custom/power-profile": {
       // Only power-saver and performance (no balanced); see ~/.config/hypr/scripts/power-profile-bar.sh
       "exec": "~/.config/hypr/scripts/power-profile-bar.sh",

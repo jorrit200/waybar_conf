@@ -179,8 +179,9 @@ label:focus {
     color: #666666;
 }
 
-/* Awake but unused: the seconds before it sleeps. */
-#custom-dgpu.idle {
+/* .idle: awake but unused, the seconds before it sleeps. .on: a GPU that is always on. */
+#custom-dgpu.idle,
+#custom-dgpu.on {
     background-color: rgba(100, 114, 125, 0.35);
 }
 
