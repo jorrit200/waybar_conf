@@ -1,6 +1,8 @@
 * {
+    /* ttf-jetbrains-mono-nerd */
     font-family: "JetBrainsMonoNL Nerd Font", FontAwesome, Roboto, sans-serif;
     font-size: 12px;
+    font-weight: 500;
 }
 
 window#waybar {
