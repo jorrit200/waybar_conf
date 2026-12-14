@@ -109,10 +109,6 @@ window#waybar.chromium {
     animation-direction: alternate;
 }
 
-#custom-power-profile {
-    padding-right: 2px;
-}
-
 #custom-power-profile.performance {
     background-color: #f53c3c;
     color: #eeeeee;
