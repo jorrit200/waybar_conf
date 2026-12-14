@@ -15,7 +15,7 @@
     "temperature": {
         "thermal-zone": 1,
         "critical-threshold": 90,
-        "format": "{temperatureC}°C {icon}",
+        "format": "{icon} {temperatureC}°C",
         "format-icons": ["󰉬", "", "󰉪"]
     }
 }
