@@ -39,8 +39,8 @@
         "min-brightness": 1
     },
     "custom/dgpu": {
-      // NVIDIA dGPU asleep/awake, read from sysfs without waking it; see ~/.config/hypr/scripts/dgpu-status.sh
-      "exec": "~/.config/hypr/scripts/dgpu-status.sh",
+      // scripts/dgpu.sh: asleep, idle, or busy with usage %; never wakes the dGPU (scripts/nvidia.sh)
+      "exec": "~/.config/waybar/scripts/dgpu.sh",
       "return-type": "json",
       "interval": 3,
       "tooltip": true

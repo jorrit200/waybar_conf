@@ -179,7 +179,12 @@ label:focus {
     color: #666666;
 }
 
-#custom-dgpu.awake {
+/* Awake but unused: the seconds before it sleeps. */
+#custom-dgpu.idle {
+    background-color: rgba(100, 114, 125, 0.35);
+}
+
+#custom-dgpu.busy {
     background-color: #76b900;
     color: #000000;
 }
