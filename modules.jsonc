@@ -30,11 +30,23 @@
         "format-icons": ["󰉬", "", "󰉪"]
     },
     "network": {
-        "format-ethernet": "󰊗 {ipaddr}/{cidr}",
-        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-        "format-linked": "󰊗 {ifname} (No IP)",
-        "format-disconnected": "⚠ Disconnected",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        // Wired or wireless shows in the icon (Wi-Fi icons by signal strength). Click for the
+        // address view: own IP with the LAN's prefix length, and the default gateway.
+        "format-wifi": "{icon} {essid}",
+        "format-ethernet": "{icon} {ifname}",
+        "format-linked": "{icon} {ifname} (no IP)",
+        "format-disconnected": "{icon} Disconnected",
+        "format-alt": "{icon} {ipaddr}/{cidr} via {gwaddr}",
+        "format-icons": {
+            "wifi": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+            "ethernet": "󰈀",
+            "linked": "󰈀",
+            "disconnected": "󰌙"
+        },
+        "tooltip-format-wifi": "{essid} ({signalStrength}%, {frequency} GHz) on {ifname}\nIP {ipaddr}/{cidr}\nGateway {gwaddr}",
+        "tooltip-format-ethernet": "Wired on {ifname}\nIP {ipaddr}/{cidr}\nGateway {gwaddr}",
+        "tooltip-format-linked": "{ifname}: link up, no IP",
+        "tooltip-format-disconnected": "Disconnected"
     },
     "pulseaudio": {
         "format": "{icon} {volume}%  {format_source}",
