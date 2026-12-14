@@ -11,7 +11,7 @@
         "custom/dgpu",
         "cpu",
         "custom/memory",
-        "temperature",
+        "custom/temperature",
         "battery",
         "tray"
     ],

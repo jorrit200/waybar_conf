@@ -24,12 +24,14 @@
         "return-type": "json",
         "on-click": "kitty -e btop -p 4"
     },
-    "temperature": {
-        // Waybar spreads the icons evenly from 0 to critical-threshold: 16 icons = 5 °C steps,
-        // so low below 35 °C, normal from 35, high from 60. At 80 it gets the critical class.
-        "critical-threshold": 80,
-        "format": "{icon} {temperatureC}°C",
-        "format-icons": ["󱃃", "󱃃", "󱃃", "󱃃", "󱃃", "󱃃", "󱃃", "󰔏", "󰔏", "󰔏", "󰔏", "󰔏", "󱃂", "󱃂", "󱃂", "󱃂"]
+    "custom/temperature": {
+        // scripts/temperature.sh: CPU in the bar; CPU, GPU and ambient in the tooltip.
+        // Icons switch at 35 and 60 °C; at 80 the module gets the critical class.
+        "exec": "~/.config/waybar/scripts/temperature.sh",
+        "return-type": "json",
+        "interval": 5,
+        "format": "{icon} {text}",
+        "format-icons": { "low": "󱃃", "normal": "󰔏", "high": "󱃂" }
     },
     "network": {
         // Wired or wireless shows in the icon (Wi-Fi icons by signal strength). Click for the

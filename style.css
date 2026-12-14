@@ -57,7 +57,7 @@ window#waybar.chromium {
 #cpu,
 #memory,
 #disk,
-#temperature,
+#custom-temperature,
 #backlight,
 #network,
 #pulseaudio,
@@ -157,7 +157,7 @@ label:focus {
     background-color: #ffa000;
 }
 
-#temperature.critical {
+#custom-temperature.critical {
     background-color: #eb4d4b;
 }
 

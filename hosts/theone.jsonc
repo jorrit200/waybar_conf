@@ -8,11 +8,7 @@
         "network",
         "cpu",
         "custom/memory",
-        "temperature",
+        "custom/temperature",
         "tray"
-    ],
-    // Thermal zone 0 is acpitz (always ~28 °C); zone 1 is the CPU package.
-    "temperature": {
-        "thermal-zone": 1
-    }
+    ]
 }
