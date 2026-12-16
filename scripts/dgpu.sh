@@ -32,7 +32,7 @@ fi
 while :; do
     case $(nvidia_state) in
         asleep) printf '{"text":"%s","class":"asleep","alt":"asleep","tooltip":"dGPU asleep"}\n' "$icon" ;;
-        idle) printf '{"text":"%s","class":"idle","alt":"idle","tooltip":"dGPU awake, idle: nothing is using it"}\n' "$icon" ;;
+        idle) printf '{"text":"%s","class":"idle","alt":"idle","tooltip":"dGPU idle"}\n' "$icon" ;;
         busy)
             IFS=', ' read -r use temp used total < <(nvidia_query $FIELDS)
             busy_line busy dGPU "$use" "$temp" "$used" "$total" "$(users)" ;;
